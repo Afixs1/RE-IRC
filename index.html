@@ -7,9 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* ══════════════════════════════════════
-   RESET
-══════════════════════════════════════ */
+/* RESET */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
@@ -18,9 +16,7 @@ body {
   font-size: 13px;
 }
 
-/* ══════════════════════════════════════
-   WIN95 HELPERS
-══════════════════════════════════════ */
+/* Win95 helpers */
 .raised {
   border-top: 2px solid #ffffff;
   border-left: 2px solid #ffffff;
@@ -54,9 +50,7 @@ body {
   padding: 5px 15px 3px 17px;
 }
 
-/* ══════════════════════════════════════
-   SCROLLBAR WIN95
-══════════════════════════════════════ */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 16px; }
 ::-webkit-scrollbar-track { background: #c0c0c0; }
 ::-webkit-scrollbar-thumb {
@@ -67,9 +61,7 @@ body {
   border-right: 2px solid #808080;
 }
 
-/* ══════════════════════════════════════
-   LOGIN WINDOW
-══════════════════════════════════════ */
+/* Login window */
 #login-page {
   display: flex;
   align-items: center;
@@ -176,14 +168,12 @@ body {
   gap: 8px;
 }
 
-/* ══════════════════════════════════════
-   APP WINDOW
-══════════════════════════════════════ */
+/* App window */
 #app {
   display: none;
   flex-direction: column;
   height: 100%;
-  /* Window di atas desktop */
+
   background: #c0c0c0;
   border-top: 2px solid #ffffff;
   border-left: 2px solid #ffffff;
@@ -191,7 +181,7 @@ body {
   border-right: 2px solid #808080;
 }
 
-/* ── App Titlebar ── */
+/* App titlebar */
 .app-titlebar {
   background: linear-gradient(to right, #000080, #1084d0);
   color: #fff;
@@ -207,7 +197,7 @@ body {
 }
 .app-titlebar-left { display: flex; align-items: center; gap: 6px; }
 
-/* ── Menu Bar ── */
+/* Menu bar */
 .menubar {
   background: #c0c0c0;
   border-bottom: 1px solid #808080;
@@ -229,7 +219,7 @@ body {
 }
 .menubar-item u { text-decoration: underline; }
 
-/* ── Toolbar ── */
+/* Toolbar */
 .toolbar {
   background: #c0c0c0;
   border-bottom: 1px solid #808080;
@@ -254,7 +244,7 @@ body {
 }
 .toolbar-nick { font-size: 11px; color: #000; }
 
-/* ── Body ── */
+/* Body */
 .app-body {
   display: flex;
   flex: 1;
@@ -263,7 +253,7 @@ body {
   gap: 4px;
 }
 
-/* ── Sidebar ── */
+/* Sidebar */
 .sidebar {
   width: 130px;
   display: flex;
@@ -317,7 +307,7 @@ body {
 .user-item.is-self { color: #000080; font-weight: 700; }
 .user-item.is-bot  { color: #008000; }
 
-/* ── Chat Area ── */
+/* Chat area */
 .chat-area {
   flex: 1;
   display: flex;
@@ -385,7 +375,7 @@ body {
 }
 .chat-input:focus { outline: 1px dotted #000; outline-offset: -3px; }
 
-/* ── Status Bar ── */
+/* Status bar */
 .statusbar {
   background: #c0c0c0;
   border-top: 1px solid #808080;
@@ -402,9 +392,7 @@ body {
 }
 .statusbar-cell:last-child { border-right: none; }
 
-/* ══════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════ */
+/* Responsive */
 @media (max-width: 600px) {
   .sidebar { display: none; }
   .login-window { width: calc(100vw - 20px); }
@@ -549,60 +537,49 @@ body {
 </div>
 
 <script>
-/* ════════════════════════════════════════════════════
-   RE:IRC Simple Edition — app.js
-   Desain dan Analisis Algoritma
-   ════════════════════════════════════════════════════ */
+/* RE:IRC Simple Edition */
 
 'use strict';
 
-/* ────────────────────────────────────────────────────
-   [FUNGSI] TIPE DATA
-   String, Boolean, Number, Array, Object
-──────────────────────────────────────────────────── */
-var currentUser = '';       // String
-var isAdmin     = false;    // Boolean
-var totalMsgs   = 0;        // Number
+/* Variabel utama */
+var currentUser = '';
+var isAdmin     = false;
+var totalMsgs   = 0;
 
-// Array of Objects: daftar user online
-var onlineUsers = [];
+var onlineUsers = []; // daftar user online
 
-// Object: data channel
 var channel = {
   name:     '#general',
   topic:    'Obrolan umum semua topik',
-  messages: []             // Array
+  messages: []
 };
 
-// Array: simulated users
-var SIM_USERS = ['Ana', 'Reza', 'Sari'];
+var SIM_USERS = ['Iklal', 'Arum', 'Fatih'];
 
-// Array of String: pesan simulasi
+// Pesan acak untuk simulasi
 var SIM_MESSAGES = [
-  'halo semua!',
-  'ada yang online?',
-  'gimana kabar hari ini?',
-  'lagi ngapain nih?',
-  'selamat siang!',
-  'weekend kemana?',
-  'ngantuk banget 😴',
-  'kopi dulu ah ☕',
-  'btw kalian tau ga...',
-  'seru banget nih channelnya',
-  'yok ngobrol 🎉',
-  'baru masuk nih, ada apa?'
+  'pagi',
+  'masakin aku nasi mas',
+  'mas bangun mas',
+  'lagi ngapain?',
+  'alright, kulakuin itu nnti',
+  'gw berangkat dulu',
+  'bangunin aku nanti',
+  'nitip geprek',
+  'because the weather...',
+  'wakey wakey waktunya bangun',
+  'ada dana ngga?',
+  'yeah, mungkin'
 ];
 
-var simInterval = null; // Object — handle setInterval
+var simInterval = null; // handle setInterval
 
-/* ────────────────────────────────────────────────────
-   UTILITAS
-──────────────────────────────────────────────────── */
+/* Utilitas */
 
-// Ambil elemen DOM
+// Shorthand getElementById
 function $(id) { return document.getElementById(id); }
 
-// Return jam:menit sekarang
+// Format waktu HH:MM
 function getTime() {
   var now = new Date();
   var h   = String(now.getHours()).padStart(2, '0');
@@ -610,7 +587,7 @@ function getTime() {
   return h + ':' + m;
 }
 
-// Escape HTML
+// Escape HTML untuk keamanan
 function esc(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -618,17 +595,15 @@ function esc(str) {
     .replace(/>/g, '&gt;');
 }
 
-// Scroll ke bawah
+// Scroll chat ke paling bawah
 function scrollBottom() {
   var log = $('chat-log');
   if (log) log.scrollTop = log.scrollHeight;
 }
 
-/* ────────────────────────────────────────────────────
-   UPDATE STATUS BAR
-──────────────────────────────────────────────────── */
+/* Update status bar */
 function updateStatus() {
-  // [FUNGSI] OPERATOR ARITMATIKA — hitung user aktif
+  // Hitung jumlah user aktif
   var activeCount = 0;
   for (var i = 0; i < onlineUsers.length; i++) {
     activeCount = activeCount + 1;
@@ -642,22 +617,20 @@ function updateStatus() {
   $('user-count').textContent   = activeCount;
 }
 
-/* ────────────────────────────────────────────────────
-   LOGIN
-──────────────────────────────────────────────────── */
+/* Login */
 function login() {
   var input    = $('nick-input');
   var errorEl  = $('login-error');
   var username = input.value.trim();
 
-  // [FUNGSI] IF-ELSE BERCABANG — validasi input
+  // Validasi input
   if (username.length === 0) {
     errorEl.textContent = '⚠ Nickname tidak boleh kosong!';
     input.focus();
     return;
   }
 
-  // [FUNGSI] OPERATOR PERBANDINGAN
+  // Cek panjang nickname
   if (username.length < 2 || username.length > 20) {
     errorEl.textContent = '⚠ Nickname harus 2–20 karakter!';
     input.focus();
@@ -670,14 +643,14 @@ function login() {
     return;
   }
 
-  // [FUNGSI] FOR LOOP + BREAK — cek username duplikat
+  // Cek username duplikat
   var isDuplicate = false;
   var reserved    = SIM_USERS.concat(['IRCBot', 'bot', 'admin', 'system']);
 
   for (var i = 0; i < reserved.length; i++) {
     if (reserved[i].toLowerCase() === username.toLowerCase()) {
       isDuplicate = true;
-      break; // BREAK saat ditemukan
+      break;
     }
   }
 
@@ -689,20 +662,20 @@ function login() {
 
   // Set user
   currentUser = username;
-  isAdmin     = true; // user asli selalu admin
+  isAdmin     = true;
 
-  // Bangun daftar online users
+  // Bangun daftar user online
   onlineUsers = [];
   onlineUsers.push({ name: currentUser, self: true, bot: false });
 
-  // [FUNGSI] FOR LOOP — tambah sim users
+  // Tambah sim users
   for (var j = 0; j < SIM_USERS.length; j++) {
     onlineUsers.push({ name: SIM_USERS[j], self: false, bot: false });
   }
 
   onlineUsers.push({ name: 'IRCBot', self: false, bot: true });
 
-  // Pindah ke app
+  // Tampilkan app, sembunyikan login
   $('login-page').style.display = 'none';
   $('app').style.display        = 'flex';
 
@@ -717,25 +690,23 @@ function login() {
   $('chat-input').focus();
 }
 
-/* ────────────────────────────────────────────────────
-   RENDER USERS
-──────────────────────────────────────────────────── */
+/* Render daftar user */
 function renderUsers() {
   var list = $('user-list');
   list.innerHTML = '';
 
-  // [FUNGSI] FOR LOOP + CONTINUE — render tiap user, skip jika perlu
+  // Render tiap user
   for (var i = 0; i < onlineUsers.length; i++) {
     var u = onlineUsers[i];
 
-    // CONTINUE — bisa dipakai jika ada user yang perlu diskip
+    // Skip user tanpa nama
     if (!u.name) continue;
 
     var item  = document.createElement('div');
     var cls   = 'user-item';
     var badge = '•';
 
-    // [FUNGSI] NESTED IF — tentukan badge per role
+    // Tentukan badge sesuai role
     if (u.bot) {
       cls  += ' is-bot';
       badge = '[B]';
@@ -753,20 +724,18 @@ function renderUsers() {
   }
 }
 
-/* ────────────────────────────────────────────────────
-   KIRIM PESAN
-──────────────────────────────────────────────────── */
+/* Kirim pesan */
 function sendMessage() {
   var input = $('chat-input');
   var text  = input.value.trim();
 
-  // [FUNGSI] IF-ELSE — validasi pesan
+  // Validasi pesan
   if (text.length === 0) {
     input.focus();
     return;
   }
 
-  // [FUNGSI] OPERATOR PERBANDINGAN — batas panjang
+  // Cek batas panjang
   if (text.length > 200) {
     addMessage({ type: 'error', nick: '!', text: 'Pesan terlalu panjang! Maksimal 200 karakter.' });
     input.value = '';
@@ -785,11 +754,9 @@ function sendMessage() {
   input.focus();
 }
 
-/* ────────────────────────────────────────────────────
-   ADD & RENDER PESAN
-──────────────────────────────────────────────────── */
+/* Tambah & render pesan */
 function addMessage(msgObj) {
-  // [FUNGSI] OPERATOR ARITMATIKA — hitung total pesan
+  // Hitung total pesan
   totalMsgs     = totalMsgs + 1;
   msgObj.id     = totalMsgs;
   msgObj.time   = msgObj.time || getTime();
@@ -804,7 +771,7 @@ function renderMessage(msgObj) {
   var div = document.createElement('div');
   var ts  = '<span class="ts">[' + msgObj.time + ']</span>';
 
-  // [FUNGSI] SWITCH-CASE — tampilan berbeda tiap tipe pesan
+  // Render sesuai tipe pesan
   switch (msgObj.type) {
     case 'self':
       div.className = 'msg msg-self';
@@ -845,14 +812,12 @@ function renderMessage(msgObj) {
   scrollBottom();
 }
 
-/* ────────────────────────────────────────────────────
-   HANDLE COMMAND
-──────────────────────────────────────────────────── */
+/* Handle slash command */
 function handleCommand(rawInput) {
   var parts = rawInput.trim().split(/\s+/);
   var cmd   = parts[0].toLowerCase();
 
-  // [FUNGSI] SWITCH-CASE — routing perintah slash
+  // Routing perintah
   switch (cmd) {
 
     case '/help':
@@ -868,7 +833,7 @@ function handleCommand(rawInput) {
       break;
 
     case '/me':
-      // [FUNGSI] NESTED IF — cek argumen ada atau tidak
+      // Cek argumen
       if (parts.length < 2) {
         addMessage({ type: 'error', nick: '!', text: 'Penggunaan: /me <aksi>' });
       } else {
@@ -884,7 +849,7 @@ function handleCommand(rawInput) {
       break;
 
     case '/kick':
-      // [FUNGSI] NESTED IF — validasi bertingkat
+      // Validasi hak akses dan argumen
       if (!isAdmin) {
         addMessage({ type: 'error', nick: '!', text: 'Hanya Admin yang bisa kick user!' });
       } else if (parts.length < 2) {
@@ -903,18 +868,16 @@ function handleCommand(rawInput) {
   }
 }
 
-/* ────────────────────────────────────────────────────
-   KICK USER
-──────────────────────────────────────────────────── */
+/* Kick user */
 function kickUser(username) {
-  // [FUNGSI] FOR LOOP + BREAK — cari user
+  // Cari user di daftar
   var found = false;
 
   for (var i = 0; i < onlineUsers.length; i++) {
     if (onlineUsers[i].name.toLowerCase() === username.toLowerCase()) {
       found = true;
 
-      // [FUNGSI] NESTED IF — cek kondisi user
+      // Cek kondisi user sebelum kick
       if (onlineUsers[i].self) {
         addMessage({ type: 'error', nick: '!', text: 'Tidak bisa kick diri sendiri!' });
       } else if (onlineUsers[i].bot) {
@@ -926,7 +889,7 @@ function kickUser(username) {
         updateStatus();
       }
 
-      break; // BREAK saat ditemukan
+      break;
     }
   }
 
@@ -935,13 +898,11 @@ function kickUser(username) {
   }
 }
 
-/* ────────────────────────────────────────────────────
-   SIMULASI USER (setInterval ~6 detik)
-──────────────────────────────────────────────────── */
+/* Simulasi pesan tiap ~6 detik */
 function startSim() {
   simInterval = setInterval(function() {
 
-    // [FUNGSI] FOR LOOP — kumpulkan sim user aktif
+    // Kumpulkan sim users aktif
     var active = [];
     for (var i = 0; i < onlineUsers.length; i++) {
       var u = onlineUsers[i];
@@ -950,10 +911,10 @@ function startSim() {
       }
     }
 
-    // [FUNGSI] OPERATOR PERBANDINGAN — skip jika kosong
+    // Skip jika tidak ada sim user
     if (active.length <= 0) return;
 
-    // Pilih user dan pesan secara acak
+    // Pilih user & pesan secara acak
     var randUser = active[Math.floor(Math.random() * active.length)];
     var randMsg  = SIM_MESSAGES[Math.floor(Math.random() * SIM_MESSAGES.length)];
 
@@ -962,13 +923,11 @@ function startSim() {
   }, 6000 + Math.random() * 2000);
 }
 
-/* ────────────────────────────────────────────────────
-   QUIT
-──────────────────────────────────────────────────── */
+/* Quit / logout */
 function quit() {
   if (simInterval) { clearInterval(simInterval); simInterval = null; }
 
-  // Reset state
+  // Reset semua state
   currentUser    = '';
   isAdmin        = false;
   onlineUsers    = [];
@@ -983,7 +942,7 @@ function quit() {
   $('nick-input').focus();
 }
 
-/* ── Init ── */
+/* Init */
 window.addEventListener('DOMContentLoaded', function() {
   $('nick-input').focus();
 });
